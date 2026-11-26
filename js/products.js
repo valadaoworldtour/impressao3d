@@ -1,17 +1,17 @@
 // Catálogo de Produtos
 const products = [
     {
-        id: "organizador-mesa-001",
-        code: "ORG-001",
-        name: "Organizador de Mesa Geométrico",
-        category: "Organização",
-        description: "Organizador modular moderno para escritório.",
+        id: "animal do botafogo",
+        code: "MDT-001",
+        name: "Mascote do Botafogo",
+        category: "Decoração",
+        description: "Decoração do Mascote do Botafogo.",
         price: 49.90,
-        image: "assets/images/organizador-mesa.webp", // Substitua pela sua imagem real
+        image: "assets/images/botafogo.jpeg", // Substitua pela sua imagem real
         available: true,
         featured: true,
         customizable: true,
-        colors: ["Preto", "Branco", "Roxo"],
+        colors: ["Preto", "Branco", ],
         materials: ["PLA", "PETG"]
     },
     {
@@ -21,7 +21,7 @@ const products = [
         category: "Decoração",
         description: "Vaso minimalista para plantas secas ou artificiais.",
         price: 35.00,
-        image: "assets/images/vaso-decorativo.webp",
+        image: "assets/images/majimbu.jpeg",
         available: true,
         featured: true,
         customizable: true,
@@ -35,7 +35,7 @@ const products = [
         category: "Acessórios",
         description: "Suporte de mesa resistente com base antiderrapante.",
         price: 0, // 0 = Exibirá "Consulte o valor"
-        image: "assets/images/suporte-headset.webp",
+        image: "assets/images/pato.jpeg",
         available: true,
         featured: false,
         customizable: false,

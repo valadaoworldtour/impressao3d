@@ -1,0 +1,38 @@
+[
+    {
+        "id": "organizador-mesa-001",
+        "code": "ORG-001",
+        "name": "Organizador de Mesa Geométrico",
+        "category": "Organização",
+        "description": "Organizador modular moderno com divisórias magnéticas.",
+        "price": 49.90,
+        "image": "assets/images/botafogo.jpeg",
+        "available": true,
+        "featured": true,
+        "customizable": true
+    },
+    {
+        "id": "vaso-decorativo-001",
+        "code": "DEC-001",
+        "name": "Vaso Decorativo Low Poly",
+        "category": "Decoração",
+        "description": "Vaso minimalista para plantas secas, textura fosca.",
+        "price": 35.00,
+        "image": "https://placehold.co/600x600/f5f3f7/7e22ce?text=Vaso+3D",
+        "available": true,
+        "featured": true,
+        "customizable": true
+    },
+    {
+        "id": "suporte-headset-001",
+        "code": "ACE-001",
+        "name": "Suporte Headset Gamer",
+        "category": "Acessórios",
+        "description": "Suporte de mesa resistente com base antiderrapante.",
+        "price": 0,
+        "image": "https://placehold.co/600x600/f5f3f7/7e22ce?text=Suporte+3D",
+        "available": true,
+        "featured": false,
+        "customizable": false
+    }
+]

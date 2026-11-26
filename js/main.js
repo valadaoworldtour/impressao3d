@@ -1,75 +1,148 @@
-// ==========================================
-// FUNÇÕES DE INTEGRAÇÃO COM WHATSAPP
-// ==========================================
-function getWhatsappLink(message) {
-    const encodedMessage = encodeURIComponent(message);
-    return `https://wa.me/${config.whatsappNumber}?text=${encodedMessage}`;
-}
-
-function buyProduct(productId) {
-    const product = products.find(p => p.id === productId);
-    if (!product) return;
-
-    let priceText = product.price > 0 ? `anunciado por R$ ${product.price.toFixed(2).replace('.', ',')}` : "sem preço fixado";
-    const message = `Olá! Tenho interesse em comprar o produto *${product.name}* (Código: ${product.code}), ${priceText}. Vi o produto no site e gostaria de confirmar a disponibilidade e o prazo de entrega.`;
+/* ==========================================
+   CURSOR PERSONALIZADO (Apenas em Desktop)
+   ========================================== */
+function initCustomCursor() {
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-outline');
     
-    window.open(getWhatsappLink(message), '_blank', 'noopener,noreferrer');
+    // Cancela se for mobile (touch) ou se faltarem as tags
+    if (!cursorDot || !cursorOutline || window.matchMedia("(hover: none)").matches) return;
+
+    window.addEventListener('mousemove', (e) => {
+        const posX = e.clientX;
+        const posY = e.clientY;
+
+        cursorDot.style.left = `${posX}px`;
+        cursorDot.style.top = `${posY}px`;
+        
+        // Trata erro de animação em navegadores velhos
+        try {
+            cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
+        } catch(err) {
+            cursorOutline.style.left = `${posX}px`;
+            cursorOutline.style.top = `${posY}px`;
+        }
+    });
+
+    const hoverTargets = document.querySelectorAll('.hover-target, button, a, input, select, textarea, model-viewer');
+    hoverTargets.forEach(target => {
+        target.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        target.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
 }
 
-// ==========================================
-// RENDERIZAÇÃO DE PRODUTOS
-// ==========================================
+/* ==========================================
+   SISTEMA DE NOTIFICAÇÕES (TOASTS)
+   ========================================== */
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerHTML = message;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add('fade-out');
+        setTimeout(() => toast.remove(), 400); // Exclui a div após animação de saída
+    }, 3000);
+}
+
+/* ==========================================
+   MENU MOBILE E SCROLL
+   ========================================== */
+function setupMobileMenu() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if(menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fecha menu ao clicar em algum link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    }
+}
+
+/* ==========================================
+   RENDERIZAÇÃO DOS PRODUTOS (COM SKELETON)
+   ========================================== */
+function renderSkeletons() {
+    const grid = document.getElementById('catalog-grid');
+    if (!grid) return;
+    
+    // Injeta 3 esqueletos provisórios
+    grid.innerHTML = Array(3).fill(`
+        <div class="product-card">
+            <div class="product-image-container skeleton"></div>
+            <div style="height: 20px; width: 50%; margin-bottom: 10px;" class="skeleton"></div>
+            <div style="height: 15px; width: 80%; margin-bottom: 20px;" class="skeleton"></div>
+            <div style="height: 35px; width: 100%; border-radius: 50px;" class="skeleton"></div>
+        </div>
+    `).join('');
+}
+
 function createProductCard(product) {
     const priceDisplay = product.price > 0 ? `R$ ${product.price.toFixed(2).replace('.', ',')}` : "Consulte";
     
     return `
-        <div class="product-card reveal">
+        <div class="product-card reveal active hover-target">
             <div class="product-image-container">
-                <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.src='https://placehold.co/400x400/fcfcfd/7e22ce?text=Sem+Foto'">
                 <span class="product-category-tag">${product.category}</span>
+                <img src="${product.image}" alt="${product.name}" loading="lazy">
             </div>
             <div class="product-info">
                 <p class="product-code">Cód: ${product.code}</p>
-                <h3 class="product-name">${product.name}</h3>
-                <p class="product-desc">${product.description}</p>
-                <div class="product-bottom">
-                    <span class="product-price">${priceDisplay}</span>
-                    <button onclick="buyProduct('${product.id}')" class="btn btn-whatsapp-small">
-                        Comprar
-                    </button>
+                <h3 class="product-name" style="font-size:1.2rem; margin-bottom:8px;">${product.name}</h3>
+                <p class="product-desc" style="font-size: 0.9rem; color: var(--text-light); margin-bottom:1.5rem;">${product.description}</p>
+                <div class="product-bottom" style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:800; color:var(--text-main); font-size:1.3rem;">${priceDisplay}</span>
+                    <button onclick="buyProduct('${product.id}')" class="btn btn-whatsapp-small hover-target" style="padding: 8px 18px; border-radius: 50px; border:none; cursor:pointer;">Comprar</button>
                 </div>
             </div>
         </div>
     `;
 }
 
+// A variável 'products' vem do seu arquivo 'products.js'
 function renderCatalog(filteredProducts = products) {
     const grid = document.getElementById('catalog-grid');
     if (!grid) return;
     
     if (filteredProducts.length === 0) {
-        grid.innerHTML = '<p class="no-results" style="grid-column: 1/-1; text-align:center; padding: 2rem; font-weight: 600;">Nenhum produto encontrado.</p>';
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 2rem; color: var(--text-light);">Nenhum produto encontrado para sua busca.</p>';
         return;
     }
+    
     grid.innerHTML = filteredProducts.map(createProductCard).join('');
     
-    // Reaplica os efeitos visuais nos novos cartões renderizados
-    initScrollReveal();
+    // Reaplica eventos de cursor sobre os novos botões criados
+    initCustomCursor(); 
 }
 
-function renderFeatured() {
-    const grid = document.getElementById('featured-grid');
-    if (!grid) return;
-    const featured = products.filter(p => p.featured && p.available);
-    grid.innerHTML = featured.map(createProductCard).join('');
+function simulateLoadingAndRender() {
+    renderSkeletons();
+    
+    // Simula 0.8s de carregamento para exibir a tecnologia do esqueleto
+    setTimeout(() => {
+        renderCatalog();
+    }, 800);
 }
 
-// ==========================================
-// FILTROS E BUSCA
-// ==========================================
+/* ==========================================
+   SISTEMA DE BUSCA E FILTROS
+   ========================================== */
 function setupFilters() {
     const searchInput = document.getElementById('search-input');
     const filterSelect = document.getElementById('category-filter');
+
+    if(!searchInput || !filterSelect) return;
 
     function applyFilters() {
         const term = searchInput.value.toLowerCase();
@@ -80,107 +153,112 @@ function setupFilters() {
             const matchCategory = category === 'all' || p.category === category;
             return matchName && matchCategory && p.available;
         });
+        
         renderCatalog(filtered);
     }
 
-    if (searchInput) searchInput.addEventListener('input', applyFilters);
-    if (filterSelect) filterSelect.addEventListener('change', applyFilters);
+    searchInput.addEventListener('input', applyFilters);
+    filterSelect.addEventListener('change', applyFilters);
 }
 
-// ==========================================
-// FORMULÁRIO DE ORÇAMENTO
-// ==========================================
-function setupCustomOrderForm() {
-    const form = document.getElementById('custom-order-form');
-    if (!form) return;
-
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        const name = document.getElementById('form-name').value;
-        const item = document.getElementById('form-item').value;
-        const dimensions = document.getElementById('form-dimensions').value;
-        const material = document.getElementById('form-material').value;
-        const color = document.getElementById('form-color').value;
-        const quantity = document.getElementById('form-qtd').value;
-        const finish = document.getElementById('form-finish').value;
-        const obs = document.getElementById('form-obs').value;
-
-        const message = `*Orçamento de Peça Personalizada*\n\n` +
-                        `*Nome:* ${name}\n` +
-                        `*Peça/Ideia:* ${item}\n` +
-                        `*Medidas aproximadas:* ${dimensions}\n` +
-                        `*Material:* ${material}\n` +
-                        `*Cor:* ${color}\n` +
-                        `*Quantidade:* ${quantity}\n` +
-                        `*Acabamento:* ${finish}\n` +
-                        `*Observações:* ${obs || 'Nenhuma'}\n\n` +
-                        `Gostaria de prosseguir com este orçamento. (Imagens e modelos 3D enviarei a seguir).`;
-
-        window.open(getWhatsappLink(message), '_blank', 'noopener,noreferrer');
-    });
+/* ==========================================
+   FORMULÁRIO, WHATSAPP E VALIDAÇÕES
+   ========================================== */
+// A variável 'config' vem do seu arquivo 'config.js'
+function getWhatsappLink(message) {
+    return `https://wa.me/${config.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-// ==========================================
-// MOTOR DE ANIMAÇÕES 2026 (SCROLL REVEAL)
-// ==========================================
-function initScrollReveal() {
-    // Seleciona elementos estáticos que queremos animar (títulos, passos, formulário, etc)
-    const staticElements = document.querySelectorAll('.section-title, .step-card, .form-grid');
-    staticElements.forEach(el => el.classList.add('reveal'));
-
-    // Seleciona todos os elementos com a classe .reveal
-    const reveals = document.querySelectorAll('.reveal');
-
-    // Opções do observador (Dispara quando 10% do elemento entra na tela)
-    const revealOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-    };
-
-    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-        entries.forEach((entry, index) => {
-            if (entry.isIntersecting) {
-                // Adiciona um pequeno atraso em cascata para grids
-                setTimeout(() => {
-                    entry.target.classList.add('active');
-                }, index * 100); // 100ms de delay entre cada cartão
-                
-                observer.unobserve(entry.target); // Para de observar após animar 1x
-            }
-        });
-    }, revealOptions);
-
-    reveals.forEach(reveal => {
-        revealOnScroll.observe(reveal);
-    });
-}
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-    renderFeatured();
-    renderCatalog();
-    setupFilters();
-    setupCustomOrderForm();
+// Exposto no escopo global para que o onclick= do HTML funcione
+window.buyProduct = function(productId) {
+    const p = products.find(p => p.id === productId);
+    if (!p) return;
     
-    // Inicia os efeitos visuais
-    setTimeout(initScrollReveal, 100);
+    const priceText = p.price > 0 ? `por R$ ${p.price.toFixed(2).replace('.', ',')}` : "sem preço fixado";
+    const msg = `Olá! Gostaria de confirmar a disponibilidade do produto *${p.name}* (Cód: ${p.code}), ${priceText}.`;
+    
+    window.open(getWhatsappLink(msg), '_blank');
+}
 
-    // Menu Mobile Moderno
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    if(menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+function setupFormValidation() {
+    // 1. Validação Visual em Tempo Real (Mostra o ícone de Check verde)
+    const inputs = document.querySelectorAll('#custom-order-form input[type="text"], #custom-order-form input[type="number"]');
+    inputs.forEach(input => {
+        input.addEventListener('input', () => {
+            if (input.value.trim().length > 2) input.classList.add('valid');
+            else input.classList.remove('valid');
         });
+    });
 
-        // Fechar menu ao clicar e rolar suave
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
+    // 2. Comportamento do Slider de Tamanho
+    const sizeSlider = document.getElementById('form-size');
+    const sizeLabel = document.getElementById('size-label');
+    if(sizeSlider && sizeLabel) {
+        sizeSlider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if(val == 1) sizeLabel.innerText = "Pequeno (~5cm)";
+            else if(val == 2) sizeLabel.innerText = "Médio (~15cm)";
+            else sizeLabel.innerText = "Grande (+25cm)";
         });
     }
+
+    // 3. Validação Final antes de abrir o WPP
+    const form = document.getElementById('custom-order-form');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const item = document.getElementById('form-item').value;
+            const size = document.getElementById('size-label').innerText;
+            const material = document.getElementById('form-material').value;
+            const color = document.getElementById('form-color').value || "Não definida";
+            const qtd = document.getElementById('form-qtd').value;
+            const obs = document.getElementById('form-obs').value || "Nenhuma";
+            
+            if(!name || !item) {
+                showToast("Faltou preencher algumas informações! 💡", "error");
+                return;
+            }
+
+            showToast("Gerando orçamento no WhatsApp... 🚀", "success");
+            
+            const msg = `*Orçamento: Projeto Customizado*\n\n*Nome:* ${name}\n*Ideia:* ${item}\n*Tamanho:* ${size}\n*Material:* ${material}\n*Cor:* ${color}\n*Quantidade:* ${qtd}\n*Detalhes:* ${obs}`;
+            
+            setTimeout(() => {
+                window.open(getWhatsappLink(msg), '_blank');
+            }, 1200);
+        });
+    }
+}
+
+/* ==========================================
+   MOTOR DE ANIMAÇÃO (SCROLL REVEAL)
+   ========================================== */
+function initScrollReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Anima apenas 1 vez ao aparecer na tela
+            }
+        });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+    
+    reveals.forEach(r => observer.observe(r));
+}
+
+/* ==========================================
+   INICIALIZAÇÃO DO SITE
+   ========================================== */
+document.addEventListener('DOMContentLoaded', () => {
+    initCustomCursor();
+    setupMobileMenu();
+    setupFilters();
+    setupFormValidation();
+    initScrollReveal();
+    
+    // Inicia a renderização dos produtos (usa os dados do products.js)
+    simulateLoadingAndRender(); 
 });

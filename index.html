@@ -5,87 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NC Personalizados | Sua ideia, em três dimensões</title>
     <meta name="description" content="Transformamos criatividade em produtos únicos, úteis e personalizados por meio da impressão 3D de alta qualidade.">
-    <meta name="theme-color" content="#7e22ce"> <!-- Cor da barra do navegador no celular -->
+    <meta name="theme-color" content="#7e22ce">
     
     <!-- Pré-carregamento da Fonte 2026 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
+    <!-- Script Oficial do Google para Visualizador 3D -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- CSS Extra para o Botão Flutuante e Badges (Embutido para facilitar) -->
-    <style>
-        .badge-tech {
-            display: inline-block; padding: 6px 16px; background: rgba(126, 34, 206, 0.1); 
-            color: var(--primary); font-weight: 700; font-size: 0.85rem; 
-            border-radius: 50px; margin-bottom: 1rem; letter-spacing: 0.5px;
-        }
-        .hero-image-wrapper { position: relative; }
-        .floating-badge {
-            position: absolute; bottom: 20px; left: -20px; background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px); padding: 12px 20px; border-radius: 16px;
-            box-shadow: var(--shadow-hover); display: flex; align-items: center; gap: 10px;
-            font-weight: 700; color: var(--text-main); animation: float 5s ease-in-out infinite reverse;
-            border: 1px solid var(--border-glass); z-index: 10;
-        }
-        .floating-whatsapp {
-            position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp);
-            color: white; width: 60px; height: 60px; border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 0 8px 25px var(--whatsapp-glow); z-index: 9999;
-            transition: var(--transition-bouncy);
-        }
-        .floating-whatsapp:hover { transform: scale(1.1) translateY(-5px); }
-        .floating-whatsapp svg { width: 35px; height: 35px; fill: currentColor; }
-        @media (max-width: 768px) {
-            .floating-badge { left: 10px; bottom: -10px; padding: 8px 12px; font-size: 0.8rem; }
-            .floating-whatsapp { bottom: 20px; right: 20px; width: 55px; height: 55px; }
-        }
-    </style>
 </head>
 <body>
+
+    <!-- Cursores Personalizados (Apenas PC) -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Sistema de Notificações (Toasts) -->
+    <div id="toast-container"></div>
 
     <!-- CABEÇALHO GLASSMORPHISM -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">
+            <a href="#" class="logo hover-target">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="var(--primary)"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.18.1-.38.15-.57.15s-.39-.05-.57-.15l-7.9-4.44A.991.991 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.18-.1.38-.15.57-.15s.39.05.57.15l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15L5.4 7.86l6.6 3.71 6.6-3.71L12 4.15zm0 15.7l6.6-3.71v-6.52l-6.6 3.71v6.52zm-7.6-3.71l6.6 3.71v-6.52l-6.6-3.71v6.52z"/></svg>
                 NC Personalizados
             </a>
-            <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+            <button class="menu-toggle hover-target" aria-label="Abrir menu">☰</button>
             <nav class="nav-links">
-                <a href="#inicio">Início</a>
-                <a href="#destaques">Destaques</a>
-                <a href="#catalogo">Catálogo</a>
-                <a href="#personalizados">Personalizados</a>
-                <a href="#como-funciona">Processo</a>
+                <a href="#inicio" class="hover-target">Início</a>
+                <a href="#experiencia-3d" class="hover-target">Tecnologia</a>
+                <a href="#catalogo" class="hover-target">Catálogo</a>
+                <a href="#personalizados" class="hover-target">Personalizados</a>
+                <a href="#como-funciona" class="hover-target">Processo</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- BANNER PRINCIPAL (HERO) -->
+        <!-- BANNER PRINCIPAL (Sua foto mantida) -->
         <section id="inicio" class="hero reveal">
             <div class="hero-content">
-                <span class="badge-tech">🚀 Inovação em Impressão 3D</span>
-                <h1>Sua ideia, em <br><span style="color: var(--primary);">três dimensões.</span></h1>
+                <span class="badge-tech hover-target">🚀 Inovação em Impressão 3D</span>
+                <h1>Sua ideia, em <br><span class="text-gradient">três dimensões.</span></h1>
                 <p>Transformamos criatividade em produtos únicos, úteis e personalizados com acabamento de alta qualidade.</p>
                 <div class="hero-buttons">
-                    <a href="#catalogo" class="btn btn-primary">
+                    <a href="#catalogo" class="btn btn-primary hover-target">
                         Ver Catálogo
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
-                    <a href="#personalizados" class="btn btn-whatsapp">Personalizar Peça</a>
+                    <a href="#personalizados" class="btn btn-whatsapp hover-target">Personalizar Peça</a>
                 </div>
             </div>
             <div class="hero-image-wrapper">
-                <div class="hero-image">
-                    <!-- Substitua pela sua foto -->
+                <div class="hero-image hover-target">
+                    <!-- A SUA FOTO -->
                     <img src="assets/images/WhatsApp Image 2026-11-25 at 20.22.14.jpeg" alt="Produto impresso em 3D de alta qualidade">
                 </div>
-                <!-- Cartão Flutuante (Assimetria 2026) -->
                 <div class="floating-badge">
                     <span style="font-size: 1.5rem;">⭐</span> 
                     <div>
@@ -96,80 +75,107 @@
             </div>
         </section>
 
-        <!-- PRODUTOS EM DESTAQUE -->
+        <!-- NOVA SEÇÃO: EXPERIÊNCIA 3D (O Efeito UAU) -->
         <div class="bg-alt reveal">
-            <section id="destaques">
-                <h2 class="section-title">Em Destaque</h2>
-                <div id="featured-grid" class="grid">
-                    <!-- Gerado via JavaScript -->
+            <section id="experiencia-3d" style="padding: 4rem 2rem;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <span class="badge-tech hover-target">✨ Experiência Imersiva</span>
+                    <h2 class="section-title">Interaja em 360º</h2>
+                    <p style="color: var(--text-light);">Gire o modelo abaixo com o mouse ou com o dedo no celular.</p>
+                </div>
+                <div class="model-container hover-target">
+                    <model-viewer 
+                        src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" 
+                        alt="Modelo 3D Interativo" 
+                        auto-rotate 
+                        camera-controls 
+                        shadow-intensity="1.5"
+                        environment-image="neutral"
+                        exposure="1.2">
+                    </model-viewer>
                 </div>
             </section>
         </div>
 
-        <!-- CATÁLOGO -->
+        <!-- CATÁLOGO COMPLETO E DESTAQUES -->
         <section id="catalogo" class="reveal">
-            <h2 class="section-title">Catálogo Completo</h2>
+            <h2 class="section-title">Catálogo de Produtos</h2>
             <div class="controls reveal">
-                <input type="text" id="search-input" placeholder="🔍 Buscar produto ou código...">
-                <select id="category-filter">
+                <div class="input-wrapper hover-target" style="flex: 1;">
+                    <input type="text" id="search-input" placeholder="🔍 Buscar produto ou código...">
+                </div>
+                <select id="category-filter" class="hover-target">
                     <option value="all">Todas as Categorias</option>
                     <option value="Decoração">Decoração</option>
                     <option value="Organização">Organização</option>
                     <option value="Acessórios">Acessórios</option>
                     <option value="Presentes personalizados">Presentes</option>
-                    <option value="Miniaturas">Miniaturas</option>
                 </select>
             </div>
+            
             <div id="catalog-grid" class="grid">
-                <!-- Gerado via JavaScript -->
+                <!-- Skeletons e Produtos reais injetados aqui pelo JS -->
             </div>
         </section>
 
-        <!-- FORMULÁRIO DE ORÇAMENTO -->
+        <!-- FORMULÁRIO DE ORÇAMENTO AVANÇADO -->
         <div class="bg-alt reveal">
             <section id="personalizados">
                 <div style="text-align: center;">
-                    <span class="badge-tech">🛠️ Fabricação sob medida</span>
+                    <span class="badge-tech hover-target">🛠️ Fabricação sob medida</span>
                     <h2 class="section-title" style="margin-bottom: 1rem;">Crie algo único</h2>
-                    <p style="color: var(--text-light); margin-bottom: 3rem; max-width: 600px; margin-inline: auto;">Tem um projeto específico, uma peça quebrada ou um arquivo STL/OBJ? Preencha os dados e receba o orçamento direto no WhatsApp.</p>
+                    <p style="color: var(--text-light); margin-bottom: 3rem; max-width: 600px; margin-inline: auto;">Tem um projeto específico ou arquivo 3D? Preencha os dados e receba o orçamento direto no WhatsApp.</p>
                 </div>
                 
                 <form id="custom-order-form" class="form-grid reveal">
                     <div class="form-group full">
-                        <label for="form-name">Como podemos te chamar?</label>
-                        <input type="text" id="form-name" required placeholder="Seu nome completo">
+                        <label>Como podemos te chamar?</label>
+                        <div class="input-wrapper hover-target">
+                            <input type="text" id="form-name" placeholder="Seu nome completo">
+                            <span class="valid-icon">✓</span>
+                        </div>
                     </div>
                     <div class="form-group full">
-                        <label for="form-item">O que você deseja imprimir?</label>
-                        <input type="text" id="form-item" required placeholder="Ex: Suporte de parede para fone de ouvido">
+                        <label>O que você deseja imprimir?</label>
+                        <div class="input-wrapper hover-target">
+                            <input type="text" id="form-item" placeholder="Ex: Suporte de parede para controle">
+                            <span class="valid-icon">✓</span>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="form-dimensions">Medidas (cm)</label>
-                        <input type="text" id="form-dimensions" placeholder="Ex: 10 x 15 x 5">
+
+                    <!-- Range Slider Moderno para Tamanho -->
+                    <div class="form-group full">
+                        <label>Tamanho Aproximado: <span id="size-label" style="color: var(--primary); font-weight:800;">Médio (~15cm)</span></label>
+                        <input type="range" id="form-size" min="1" max="3" value="2" class="hover-target modern-slider">
                     </div>
+
                     <div class="form-group">
-                        <label for="form-material">Material Sugerido</label>
-                        <select id="form-material">
-                            <option value="Não sei / Recomendar">Não tenho certeza, me recomende</option>
-                            <option value="PLA">PLA (Uso decorativo/geral)</option>
-                            <option value="PETG">PETG (Mais resistência)</option>
-                            <option value="ABS">ABS (Resistência térmica)</option>
+                        <label>Material Sugerido</label>
+                        <select id="form-material" class="hover-target">
+                            <option value="Recomendar">Me recomende</option>
+                            <option value="PLA">PLA (Uso geral)</option>
+                            <option value="PETG">PETG (Resistência)</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="form-color">Cor da Peça</label>
-                        <input type="text" id="form-color" placeholder="Ex: Preto fosco ou Branco">
+                        <label>Cor da Peça</label>
+                        <div class="input-wrapper hover-target">
+                            <input type="text" id="form-color" placeholder="Ex: Preto fosco">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label for="form-qtd">Quantidade</label>
-                        <input type="number" id="form-qtd" min="1" value="1" required>
+                        <label>Quantidade</label>
+                        <div class="input-wrapper hover-target">
+                            <input type="number" id="form-qtd" min="1" value="1">
+                        </div>
                     </div>
                     <div class="form-group full">
-                        <label for="form-obs">Mais detalhes do projeto (Opcional)</label>
-                        <textarea id="form-obs" rows="3" placeholder="Se você tem o arquivo 3D, basta avisar aqui e nos enviar no WhatsApp após clicar no botão."></textarea>
+                        <label>Mais detalhes (Opcional)</label>
+                        <textarea id="form-obs" rows="3" placeholder="Se você tem o arquivo 3D, basta avisar aqui e nos enviar no WhatsApp após clicar no botão." class="hover-target"></textarea>
                     </div>
+                    
                     <div class="form-group full" style="margin-top: 1rem;">
-                        <button type="submit" class="btn btn-whatsapp" style="width: 100%; font-size: 1.1rem; padding: 18px;">
+                        <button type="submit" class="btn btn-whatsapp hover-target" style="width: 100%; font-size: 1.1rem; padding: 18px;">
                             Enviar para o WhatsApp
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.418-.099.823z"/></svg>
                         </button>
@@ -181,26 +187,26 @@
         <!-- COMO FUNCIONA -->
         <section id="como-funciona" class="reveal">
             <div style="text-align: center;">
-                <span class="badge-tech">Transparência</span>
+                <span class="badge-tech hover-target">Transparência</span>
                 <h2 class="section-title">Como Funciona</h2>
             </div>
             <div class="steps-grid reveal">
-                <div class="step-card">
+                <div class="step-card hover-target">
                     <div class="step-number">1</div>
                     <h3 style="margin-bottom: 10px;">Escolha</h3>
                     <p style="color: var(--text-light); font-size: 0.95rem;">Catálogo ou ideia própria, você decide o que vamos criar.</p>
                 </div>
-                <div class="step-card">
+                <div class="step-card hover-target">
                     <div class="step-number">2</div>
                     <h3 style="margin-bottom: 10px;">Contato</h3>
                     <p style="color: var(--text-light); font-size: 0.95rem;">Atendimento humano e direto pelo WhatsApp, sem robôs.</p>
                 </div>
-                <div class="step-card">
+                <div class="step-card hover-target">
                     <div class="step-number">3</div>
                     <h3 style="margin-bottom: 10px;">Confirmação</h3>
                     <p style="color: var(--text-light); font-size: 0.95rem;">Alinhamos os últimos detalhes, prazos e pagamento seguro.</p>
                 </div>
-                <div class="step-card">
+                <div class="step-card hover-target">
                     <div class="step-number">4</div>
                     <h3 style="margin-bottom: 10px;">Produção</h3>
                     <p style="color: var(--text-light); font-size: 0.95rem;">Sua peça vai para a impressora e em breve estará com você.</p>
@@ -208,50 +214,23 @@
             </div>
         </section>
 
-        <!-- FAQ -->
-        <section id="faq" class="reveal">
-            <h2 class="section-title">Dúvidas Frequentes</h2>
-            <div style="max-width: 800px; margin: 0 auto;" class="reveal">
-                <details>
-                    <summary>Posso enviar meu próprio arquivo 3D (STL/OBJ)?</summary>
-                    <p>Claro! Basta preencher o formulário de peças personalizadas. Quando o WhatsApp abrir, anexe o seu arquivo lá. Faremos a análise técnica e retornamos com o orçamento sem compromisso.</p>
-                </details>
-                <details>
-                    <summary>Quais materiais vocês utilizam na impressão?</summary>
-                    <p>Trabalhamos focados em materiais modernos e eficientes como <strong>PLA</strong> (ótimo para decoração e uso em ambientes internos) e <strong>PETG</strong> (para peças que precisam de maior resistência mecânica e tolerância à temperatura).</p>
-                </details>
-                <details>
-                    <summary>Como funcionam os pagamentos e envio?</summary>
-                    <p>Toda a transação é combinada com você via WhatsApp. Aceitamos Pix e Cartões (via link de pagamento). O frete é calculado com base no seu CEP no momento do atendimento.</p>
-                </details>
-            </div>
-        </section>
     </main>
 
     <!-- RODAPÉ -->
     <footer id="contato">
         <div class="footer-grid reveal">
             <div>
-                <a href="#" class="logo" style="margin-bottom: 1rem;">
+                <a href="#" class="logo hover-target" style="margin-bottom: 1rem;">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--primary)"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.18.1-.38.15-.57.15s-.39-.05-.57-.15l-7.9-4.44A.991.991 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.18-.1.38-.15.57-.15s.39.05.57.15l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15L5.4 7.86l6.6 3.71 6.6-3.71L12 4.15zm0 15.7l6.6-3.71v-6.52l-6.6 3.71v6.52zm-7.6-3.71l6.6 3.71v-6.52l-6.6-3.71v6.52z"/></svg>
-                    3D Studio
+                    NC Personalizados
                 </a>
                 <p style="color: var(--text-light); font-size: 0.95rem; margin-top: 1rem;">Trazendo soluções em impressão 3D de alta performance para a sua rotina.</p>
             </div>
             <div>
                 <h4 style="margin-bottom: 1.5rem; font-size: 1.1rem;">Acesso Rápido</h4>
                 <ul style="display: flex; flex-direction: column; gap: 12px; color: var(--text-light); font-weight: 500;">
-                    <li><a href="#catalogo">Nosso Catálogo</a></li>
-                    <li><a href="#personalizados">Projetos Customizados</a></li>
-                    <li><a href="#faq">Dúvidas Frequentes</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 style="margin-bottom: 1.5rem; font-size: 1.1rem;">Segurança & Termos</h4>
-                <ul style="display: flex; flex-direction: column; gap: 12px; color: var(--text-light); font-weight: 500;">
-                    <li><a href="#">Política de Privacidade</a></li>
-                    <li><a href="#">Termos de Compra</a></li>
-                    <li><a href="#">Garantia e Devoluções</a></li>
+                    <li><a href="#catalogo" class="hover-target">Nosso Catálogo</a></li>
+                    <li><a href="#personalizados" class="hover-target">Projetos Customizados</a></li>
                 </ul>
             </div>
         </div>
@@ -260,9 +239,8 @@
         </div>
     </footer>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP (Sempre visível) -->
-    <!-- Ele aciona a mesma função JS, mas vai direto para o contato da loja -->
-    <a href="javascript:void(0)" onclick="window.open(getWhatsappLink('Olá! Vim pelo site e gostaria de falar com um atendente.'), '_blank')" class="floating-whatsapp" aria-label="Falar no WhatsApp">
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="javascript:void(0)" id="floating-wpp" class="floating-whatsapp hover-target" aria-label="Falar no WhatsApp">
         <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.418-.099.823z"/></svg>
     </a>
 
